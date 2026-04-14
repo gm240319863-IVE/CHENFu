@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="4S Smart Construction Site Rebar Workshop Safety Management System - HKSHA - CHENG Fu" />
+  <meta name="author" content="CHENG Fu" />
+  <title>4S Rebar Workshop Safety Management System | HKSHA | CHENG Fu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- ECharts for dashboard charts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <!-- SheetJS for Excel export -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script defer src="js/chart.js"></script>
+  <script defer src="js/export.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-mark">4S</div>
+        <div class="header-titles">
+          <h1 class="title">Rebar Workshop Safety Management System</h1>
+          <p class="subtitle">Smart Workshop Safety · HKSHA Joint Platform · Author: CHENG Fu</p>
+        </div>
+      </div>
+      <div class="header-center">
+        <span class="badge">YOLOv8 Edge Inference</span>
+        <span class="badge badge-outline">Real-time Safety Awareness</span>
+      </div>
+      <div class="header-right">
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="date" id="date">----/--/--</div>
+      </div>
+    </header>
+
+    <main class="grid-main">
+      <!-- AI monitoring -->
+      <section class="panel panel-ai">
+        <div class="panel-head">
+          <h2>YOLOv8 AI Simulated Monitoring</h2>
+          <span class="panel-tag" id="ai-fps">Inference 12 FPS</span>
+        </div>
+        <div class="ai-stage" id="ai-stage" aria-label="Simulated workshop video and detection boxes">
+          <div class="ai-grid"></div>
+          <div class="ai-overlay" id="ai-overlay"></div>
+          <div class="ai-legend">
+            <span><i class="dot d-person"></i>Person</span>
+            <span><i class="dot d-helmet"></i>Helmet</span>
+            <span><i class="dot d-nohelmet"></i>No Helmet</span>
+            <span><i class="dot d-rebar"></i>Rebar</span>
+            <span><i class="dot d-intrusion"></i>Intrusion</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- personnel safety -->
+      <section class="panel panel-stats">
+        <div class="panel-head"><h2>Personnel Safety Monitoring</h2></div>
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-label">On-duty Personnel</span>
+            <span class="stat-value" id="stat-workers">0</span>
+          </div>
+          <div class="stat-card stat-ok">
+            <span class="stat-label">Helmet Compliance</span>
+            <span class="stat-value" id="stat-helmet-ok">0</span>
+          </div>
+          <div class="stat-card stat-warn">
+            <span class="stat-label">No Helmet Violations</span>
+            <span class="stat-value" id="stat-helmet-bad">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Daily Violation Count</span>
+            <span class="stat-value" id="stat-violations-day">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- equipment safety -->
+      <section class="panel panel-equip">
+        <div class="panel-head"><h2>Equipment Safety Status</h2></div>
+        <ul class="equip-list" id="equip-list"></ul>
+      </section>
+
+      <!-- alarm logs -->
+      <section class="panel panel-log">
+        <div class="panel-head">
+          <h2>Real-time Safety Alarm Logs</h2>
+          <button type="button" class="btn-export" id="btn-export" title="Export safety logs to Excel">Export Logs</button>
+        </div>
+        <div class="log-wrap">
+          <ul class="log-list" id="log-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <section class="charts-row">
+      <div class="panel panel-chart">
+        <div class="panel-head"><h2>Daily Safety Alarm Trend</h2></div>
+        <div class="chart-box" id="chart-alarms"></div>
+      </div>
+      <div class="panel panel-chart">
+        <div class="panel-head"><h2>Production Output Statistics (Ton)</h2></div>
+        <div class="chart-box" id="chart-output"></div>
+      </div>
+    </section>
+
+    <section class="profile" aria-label="Author and project information">
+      <div class="profile-card">
+        <div class="profile-left">
+          <img src="author.jpg" alt="Author CHEN FU" class="author-photo" />
+          <div class="author-name">CHEN FU <span class="author-id">(240122243)</span></div>
+        </div>
+
+        <div class="profile-right">
+          <div class="profile-meta">
+            <div class="meta-line">HONG KONG INSTITUTE OF VOCATIONAL EDUCATION (TUEN MUN)</div>
+            <div class="meta-line">DEPARTMENT OF ENGINEERING DISCIPLINE</div>
+            <div class="meta-line">Higher Diploma in Building Studies · EG114105-2A</div>
+            <div class="meta-line">Industry-based Student Project · Final Report · April 2026</div>
+          </div>
+
+          <div class="profile-title">
+            <div class="label">Project Title</div>
+            <div class="value">
+              Optimization Research on Hong Kong Smart Site Safety System Integrating IoT, Internet and Artificial Intelligence Technologies
+            </div>
+          </div>
+
+          <div class="profile-supervisor">
+            <span class="label">Project Supervisor</span>
+            <span class="value">PILLOW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <p class="footer-sign">4S Smart Site Safety Dashboard · HKSHA · Built by CHENG Fu · Auto-refresh every 4 seconds</p>
+    </footer>
+  </div>
+</body>
+</html>
